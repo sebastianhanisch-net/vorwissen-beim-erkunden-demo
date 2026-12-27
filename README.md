@@ -23,7 +23,7 @@ Voraussetzungen: Raster κ × μ mit Festigkeit a + b = 1, neues Modell nach Ver
 * **Vorwissen:** je Zustand und Aktion eine Dirichlet-Verteilung über die Nachfolger (κ je Nachfolger) und eine Beta-Verteilung über die Chance auf die Belohnung (Mittel μ, Festigkeit a + b = 1). Jede Beobachtung kommt dazu.
 * **Handeln:** Er zieht ein ganzes Modell, rechnet darin die beste Strategie aus und folgt ihr.
 * **Neu ziehen:** sobald ein Besuchszähler sich mehr als verdoppelt hat (auch von 0 auf 1) oder die Phase länger ist als die vorige.
-* **Gelöst:** die Strategie des gezogenen Modells erreicht in der echten Welt mindestens 95 % des besten Werts **und** die Belohnung wurde schon gesehen. Gezählt werden Schritte in der Welt.
+* **Gelöst:** die Strategie des gezogenen Modells ist gut genug **und** die Belohnung wurde schon gesehen. Gut genug heißt im Lager: in der echten Welt mindestens 95 % des besten Werts; im Gang: auf jedem Feld genau die richtige Aktion. Gezählt werden Schritte in der Welt.
 
 Formeln stehen im 📐-Expander der App.
 
@@ -108,7 +108,7 @@ Der Standard (κ = 1/S, Beta(1;1)) braucht im Lager das 16,6-Fache der abgestimm
 * **„Abgestimmt“ heißt:** κ und μ wurden mit anderen Zufalls-Seeds **derselben Aufgabe** gewählt. Das ist Wissen über die Aufgabe.
 * **Kleine Aufgaben:** höchstens ein Lager mit 4 Räumen und ein Gang mit 12 Feldern, tabellarisch, eine einzige Belohnung.
 * **Ob kleines μ passt, hängt an der Aufgabe.** In den Lagern mit 2 Räumen liegt es bei κ bis 0,1 vorn, im Gang ohne Rutschen gewinnt großes μ, obwohl auch dort die Belohnung selten ist. Bei häufiger Belohnung ist nichts gemessen.
-* **Theorie:** Die Schranken für Posterior-Sampling aus den zwei unten genannten Arbeiten gelten für den Regret im Mittel über das Vorwissen, teils für feste Episoden (Osband u. a.), teils für die mittlere Belohnung ohne Episoden (Ouyang u. a.). Für die Schritte bis gelöst hier sagen sie nichts.
+* **Theorie:** Die Schranken für Posterior-Sampling aus den zwei unten genannten Arbeiten gelten für den Regret im Mittel über das Vorwissen, teils für feste Episoden (Osband u. a.), teils für die mittleren Kosten je Schritt ohne Episoden (Ouyang u. a., die Kostenfunktion gilt dort als bekannt). Für die Schritte bis gelöst hier sagen sie nichts.
 * **30 Läufe je Zelle:** Zwischen Nachbarzellen kann der Median streuen.
 * **Rechenzeit:** Jede Neuziehung ist eine volle Planung im gezogenen Modell; dieser Preis steht nicht in der Zahl der Schritte.
 

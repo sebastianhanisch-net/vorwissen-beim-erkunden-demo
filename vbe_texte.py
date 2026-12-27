@@ -17,12 +17,12 @@ ABLAUF = """
 1. Die Welt kennt er nicht: nicht die Wirkung der Aktionen und nicht, wo es eine Belohnung gibt. Er weiß nur, in welchem Feld er steht.
 2. Er zieht sich ein **ganzes Modell** der Welt: je Feld und Aktion eine Chance für jedes Feld als Nachfolger (welche Felder benachbart sind, weiß
    er nicht) und eine für die Belohnung. Für dieses Modell rechnet er die beste Strategie aus und folgt ihr.
-3. Ein neues Modell zieht er erst, wenn er etwas deutlich öfter probiert hat als beim letzten Mal (ein Besuchszähler hat sich mehr als verdoppelt)
-   oder die Phase länger wird als die vorige.
+3. Ein neues Modell zieht er, sobald er etwas deutlich öfter probiert hat als beim letzten Mal (ein Besuchszähler hat sich mehr als verdoppelt,
+   auch von 0 auf 1) oder die Phase länger wird als die vorige.
 4. Zwei Stellschrauben bestimmen das Vorwissen: **μ** ist die Belohnung, die er von einer nie probierten Aktion erwartet. **κ** sagt, wie sehr er
    mit Ausgängen rechnet, die er nie gesehen hat.
-5. **Gelöst** ist die Aufgabe, wenn die Strategie des gezogenen Modells in der echten Welt mindestens 95 % des besten Werts erreicht **und** er die
-   Belohnung schon einmal gesehen hat. Gezählt werden Schritte in der Welt.
+5. **Gelöst** ist die Aufgabe, wenn die Strategie des gezogenen Modells gut genug ist **und** er die Belohnung schon einmal gesehen hat. Gut genug
+   heißt im Lager: in der echten Welt mindestens 95 % des besten Werts; im Gang: auf jedem Feld genau die richtige Aktion. Gezählt werden Schritte in der Welt.
 """
 
 _WELT_TABELLE = ("gang12", "gang12p", "lager2", "lager2p", "lager2s")
@@ -258,7 +258,7 @@ def grenzen(zell, wahl):
 3. **Ob kleines μ passt, hängt an der Aufgabe.** In den Lagern mit 2 Räumen liegt es bei κ bis 0,1 vorn, im Gang ohne Rutschen gewinnt großes μ, obwohl auch dort die
    Belohnung selten ist. Bei häufiger Belohnung ist nichts gemessen.
 4. **Die Theorie misst etwas anderes:** Die Schranken für Posterior-Sampling aus den genannten Arbeiten (📐) gelten für den Regret im Mittel über das
-   Vorwissen, teils für feste Episoden, teils für die mittlere Belohnung ohne Episoden. Für die Schritte bis gelöst hier sagen sie nichts.
+   Vorwissen, teils für feste Episoden, teils für die mittleren Kosten je Schritt ohne Episoden. Für die Schritte bis gelöst hier sagen sie nichts.
 5. **Raster mit 30 Läufen je Zelle** (Zufalls-Seeds 3000 bis 3029), Festigkeit a + b = 1, Budget {E.tausend(C.AUFGABEN['lager2'][1])} Schritte im Lager und
    {E.tausend(C.AUFGABEN['gang12'][1])} im Gang. Zwischen Nachbarzellen kann der Median streuen.
 6. **Der Preis ist Rechenzeit:** Jede Neuziehung ist eine volle Planung im gezogenen Modell.
@@ -286,5 +286,6 @@ die vorige.
 * Osband, Van Roy, Russo (2013), *(More) Efficient Reinforcement Learning via Posterior Sampling*, arXiv:1306.0940: eine Welt aus dem Posterior ziehen und
   darin optimal handeln; Schranke für den Regret im Mittel über das Vorwissen, bei festen Episoden.
 * Ouyang, Gagrani, Nayyar, Jain (2017), *Learning Unknown Markov Decision Processes: A Thompson Sampling Approach*, arXiv:1709.04570: neu ziehen, wenn
-  ein Besuchszähler sich mehr als verdoppelt hat oder die Phase länger wird als die vorige; Schranke derselben Art für die mittlere Belohnung ohne Episoden.
+  ein Besuchszähler sich mehr als verdoppelt hat oder die Phase länger wird als die vorige; Schranke derselben Art für die mittleren Kosten je Schritt ohne
+  Episoden (die Kostenfunktion gilt dort als bekannt).
 """
